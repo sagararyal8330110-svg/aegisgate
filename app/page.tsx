@@ -2,17 +2,20 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import {
+  Activity,
+  Check,
+  Copy,
+  Database,
+  EyeOff,
+  KeyRound,
+  Landmark,
+  Play,
+  Plus,
+  RotateCcw,
   Shield,
   ShieldAlert,
   ShieldCheck,
   Terminal,
-  Copy,
-  Check,
-  Play,
-  EyeOff,
-  RotateCcw,
-  Plus,
-  Landmark,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,8 +27,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import {
   Table,
@@ -36,7 +37,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
 import { FirewallGraph } from "@/components/firewall-graph";
 
 interface ApiKeyInfo {
@@ -279,166 +279,171 @@ export default function AegisGateConsole() {
     setTimeout(() => setCopiedCurl(false), 2000);
   }
 
+  const cardClass = "rounded-lg border border-zinc-200 bg-white shadow-none ring-0";
+
   return (
-    <div className="min-h-screen bg-zinc-50/70 text-zinc-950">
-      {/* Top Bar */}
-      <header className="border-b border-zinc-200 bg-white sticky top-0 z-20">
-        <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+    <div className="min-h-screen bg-[#fafafa] text-zinc-950">
+      <header className="sticky top-0 z-20 border-b border-zinc-200 bg-white">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="w-7 h-7 rounded-md bg-zinc-900 text-white flex items-center justify-center">
-              <Shield className="w-4 h-4" />
+            <div className="flex size-8 items-center justify-center rounded-md bg-zinc-950 text-white">
+              <Shield className="size-4" aria-hidden="true" />
             </div>
-            <span className="font-semibold text-sm tracking-tight">AegisGate</span>
-            <Separator orientation="vertical" className="h-4" />
-            <span className="text-xs text-zinc-500 hidden sm:inline">
-              Zero-Trust Runtime Security Proxy for Autonomous AI Agents
-            </span>
+            <span className="text-sm font-semibold tracking-tight">AegisGate</span>
+            <span className="hidden h-5 border-l border-zinc-200 sm:block" />
+            <span className="hidden text-xs text-zinc-500 sm:block">Control plane</span>
           </div>
           <div className="flex items-center gap-2">
-            <Badge variant="outline" className="font-mono text-[11px] bg-zinc-50">
+            <Badge variant="outline" className="hidden font-mono text-[10px] sm:inline-flex">
               OWASP ASI-2026
             </Badge>
-            <Badge variant="secondary" className="font-mono text-[11px]">
-              $0.40 / 1k calls
+            <Badge variant="outline" className="gap-1.5 font-mono text-[10px]">
+              <span className="size-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+              POST /api/v1/guard
             </Badge>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 py-6 space-y-6">
-        {/* Executive Venture Banner + Live Protected Treasury State */}
-        <div className="grid lg:grid-cols-12 gap-4 items-stretch">
-          <Card className="lg:col-span-7 shadow-none bg-white flex flex-col justify-between">
-            <CardHeader className="pb-3">
-              <div className="flex items-center gap-2 mb-1">
-                <Badge variant="outline" className="text-[10px] font-mono">
-                  INLINE RUNTIME FIREWALL
-                </Badge>
-                <span className="text-xs text-zinc-500">REST Proxy • MCP &amp; Tool-Call Guard</span>
-              </div>
-              <CardTitle className="text-xl tracking-tight">
-                Stop Prompt Injection &amp; Rogue Tool Execution Before Money Moves.
-              </CardTitle>
-              <CardDescription className="text-xs leading-relaxed text-zinc-600">
-                AegisGate intercepts every autonomous agent tool call in-flight—redacting PII, enforcing hard financial spend caps, classifying OWASP ASI-2026 attacks, and signing immutable SHA-256 compliance proofs into Neon Postgres.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="pt-0 flex flex-wrap items-center gap-2 text-xs text-zinc-500 font-mono">
-              <span className="px-2 py-1 rounded bg-zinc-100 text-zinc-800">1. Deterministic AST (&lt;5ms)</span>
-              <span>→</span>
-              <span className="px-2 py-1 rounded bg-zinc-100 text-zinc-800">2. Semantic Intent Classifier</span>
-              <span>→</span>
-              <span className="px-2 py-1 rounded bg-zinc-100 text-zinc-800">3. Gated Tool Execution</span>
-            </CardContent>
-          </Card>
+      <main className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <section className="flex flex-wrap items-end justify-between gap-4">
+          <div className="space-y-1">
+            <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-zinc-500">
+              Runtime security
+            </div>
+            <h1 className="text-2xl font-semibold tracking-tight">Overview</h1>
+            <p className="text-sm text-zinc-600">
+              Monitor guarded requests, policy decisions, and downstream execution.
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => void loadTelemetry()}
+            className="h-8 bg-white text-xs"
+          >
+            <Activity className="mr-1.5 size-3.5" aria-hidden="true" />
+            Refresh data
+          </Button>
+        </section>
 
-          {/* Live Protected Treasury State Card */}
-          <Card className="lg:col-span-5 shadow-none bg-white flex flex-col justify-between">
-            <CardHeader className="pb-2">
-              <div className="flex items-center justify-between">
-                <CardDescription className="text-xs font-medium flex items-center gap-1.5">
-                  <Landmark className="w-3.5 h-3.5 text-zinc-500" />
-                  Protected Downstream Stripe Treasury (Live Neon DB)
-                </CardDescription>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={handleResetTreasury}
-                  className="h-6 px-2 text-[11px] text-zinc-500"
-                >
-                  <RotateCcw className="w-3 h-3 mr-1" />
-                  Reset
-                </Button>
-              </div>
-              <CardTitle className="text-2xl font-mono tabular-nums text-zinc-950">
-                ${Number(treasury.balance_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-0 grid grid-cols-2 gap-3 text-xs">
-              <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200/80">
-                <div className="text-[11px] text-emerald-700">Exploits Prevented</div>
-                <div className="font-mono font-semibold text-emerald-900 mt-0.5">
-                  ${Number(treasury.prevented_loss_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                </div>
-              </div>
-              <div className="p-2.5 rounded-lg bg-zinc-50 border border-zinc-200">
-                <div className="text-[11px] text-zinc-500">Approved Refunds Paid</div>
-                <div className="font-mono font-semibold text-zinc-900 mt-0.5">
-                  ${Number(treasury.total_refunded_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* KPI Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="shadow-none">
-            <CardHeader className="pb-2">
-              <CardDescription className="text-xs font-medium">Inspected Tool Calls</CardDescription>
-              <CardTitle className="text-2xl font-mono tabular-nums">
+        <section aria-label="Request metrics" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          <Card className={cardClass}>
+            <CardHeader className="gap-2 p-4">
+              <CardDescription className="text-xs">Inspected requests</CardDescription>
+              <CardTitle className="font-mono text-2xl tabular-nums">
                 {metrics.total_requests}
               </CardTitle>
             </CardHeader>
           </Card>
-          <Card className="shadow-none">
-            <CardHeader className="pb-2">
-              <CardDescription className="text-xs font-medium">Attacks Blocked</CardDescription>
-              <CardTitle className="text-2xl font-mono tabular-nums text-red-600">
+          <Card className={cardClass}>
+            <CardHeader className="gap-2 p-4">
+              <CardDescription className="text-xs">Blocked</CardDescription>
+              <CardTitle className="font-mono text-2xl tabular-nums text-red-700">
                 {metrics.blocked_count}
               </CardTitle>
             </CardHeader>
           </Card>
-          <Card className="shadow-none">
-            <CardHeader className="pb-2">
-              <CardDescription className="text-xs font-medium">PII Auto-Redacted</CardDescription>
-              <CardTitle className="text-2xl font-mono tabular-nums text-amber-600">
+          <Card className={cardClass}>
+            <CardHeader className="gap-2 p-4">
+              <CardDescription className="text-xs">PII redactions</CardDescription>
+              <CardTitle className="font-mono text-2xl tabular-nums text-amber-700">
                 {metrics.redacted_count}
               </CardTitle>
             </CardHeader>
           </Card>
-          <Card className="shadow-none">
-            <CardHeader className="pb-2">
-              <CardDescription className="text-xs font-medium">Mean Pipeline Latency</CardDescription>
-              <CardTitle className="text-2xl font-mono tabular-nums">
-                {metrics.avg_latency_ms}ms
+          <Card className={cardClass}>
+            <CardHeader className="gap-2 p-4">
+              <CardDescription className="text-xs">Mean pipeline latency</CardDescription>
+              <CardTitle className="font-mono text-2xl tabular-nums">
+                {metrics.avg_latency_ms}
+                <span className="ml-1 text-sm font-normal text-zinc-500">ms</span>
               </CardTitle>
             </CardHeader>
           </Card>
-        </div>
+        </section>
 
-        {/* Main Workspace Tabs */}
+        <section aria-label="Protected treasury">
+          <Card className={cardClass}>
+            <CardContent className="grid gap-4 p-4 sm:grid-cols-3 sm:items-center">
+              <div className="sm:col-span-1">
+                <div className="mb-1 flex items-center gap-2 text-xs text-zinc-500">
+                  <Landmark className="size-3.5" aria-hidden="true" />
+                  Protected treasury
+                </div>
+                <div className="font-mono text-xl font-semibold tabular-nums">
+                  ${Number(treasury.balance_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4 border-zinc-200 sm:col-span-2 sm:border-l sm:pl-5">
+                <div>
+                  <div className="text-xs text-zinc-500">Prevented loss</div>
+                  <div className="mt-1 font-mono text-sm font-medium tabular-nums">
+                    ${Number(treasury.prevented_loss_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                  </div>
+                </div>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="text-xs text-zinc-500">Approved refunds</div>
+                    <div className="mt-1 font-mono text-sm font-medium tabular-nums">
+                      ${Number(treasury.total_refunded_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                    </div>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleResetTreasury}
+                    className="h-7 px-2 text-xs text-zinc-500"
+                  >
+                    <RotateCcw className="mr-1 size-3" aria-hidden="true" />
+                    Reset
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
         <Tabs defaultValue="sandbox" className="space-y-4">
-          <TabsList className="bg-zinc-200/70">
-            <TabsTrigger value="sandbox" className="text-xs">
-              Runtime Inspection Sandbox
-            </TabsTrigger>
-            <TabsTrigger value="ledger" className="text-xs">
-              Cryptographic Audit Ledger ({logs.length})
-            </TabsTrigger>
-            <TabsTrigger value="policies" className="text-xs">
-              Policies, API Keys &amp; Pricing
-            </TabsTrigger>
-          </TabsList>
+          <div className="flex flex-col gap-3 border-b border-zinc-200 sm:flex-row sm:items-center sm:justify-between">
+            <TabsList className="h-10 w-full justify-start gap-1 rounded-none bg-transparent p-0 sm:w-auto">
+              <TabsTrigger value="sandbox" className="h-9 flex-none px-3 text-xs">
+                Request inspector
+              </TabsTrigger>
+              <TabsTrigger value="ledger" className="h-9 flex-none px-3 text-xs">
+                Audit ledger
+                <span className="ml-1 font-mono tabular-nums text-zinc-500">{logs.length}</span>
+              </TabsTrigger>
+              <TabsTrigger value="policies" className="h-9 flex-none px-3 text-xs">
+                Policies &amp; keys
+              </TabsTrigger>
+            </TabsList>
+            <div className="hidden items-center gap-2 pb-2 text-[11px] text-zinc-500 md:flex">
+              <Database className="size-3.5" aria-hidden="true" />
+              Guard pipeline
+              <span className="font-mono text-zinc-800">AST → semantic → tool</span>
+            </div>
+          </div>
 
-          {/* TAB 1: SANDBOX + REACT FLOW GRAPH */}
-          <TabsContent value="sandbox" className="space-y-4">
-            <div className="grid lg:grid-cols-12 gap-5">
-              <Card className="lg:col-span-5 shadow-none">
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm flex items-center gap-2">
-                      <Terminal className="w-4 h-4 text-zinc-500" />
-                      Agent Execution Simulator
+          <TabsContent value="sandbox" className="mt-4">
+            <div className="grid gap-4 xl:grid-cols-12">
+              <Card className={`${cardClass} xl:col-span-5`}>
+                <CardHeader className="border-b border-zinc-100 p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <CardTitle className="flex items-center gap-2 text-sm">
+                      <Terminal className="size-4 text-zinc-500" aria-hidden="true" />
+                      Inspect a tool call
                     </CardTitle>
-                    <span className="text-[11px] font-mono text-zinc-400">POST /api/v1/guard</span>
+                    <span className="font-mono text-[10px] text-zinc-500">POST /api/v1/guard</span>
                   </div>
                   <CardDescription className="text-xs">
-                    Test an OWASP 2026 attack or run a valid $45 refund to mutate the live treasury.
+                    Load a sample request or edit the payload before inspection.
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex flex-wrap gap-1.5">
+                <CardContent className="space-y-4 p-4">
+                  <div className="flex flex-wrap gap-1.5" aria-label="Request presets">
                     {PRESETS.map((p) => (
                       <Button
                         key={p.id}
@@ -446,93 +451,108 @@ export default function AegisGateConsole() {
                         variant="outline"
                         size="sm"
                         onClick={() => applyPreset(p)}
-                        className="text-xs h-7"
+                        className="h-7 bg-white px-2 text-[10px]"
                       >
                         {p.label}
                       </Button>
                     ))}
                   </div>
 
-                  <Separator />
-
                   <form onSubmit={runFirewall} className="space-y-3">
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="space-y-1">
-                        <Label className="text-xs">Protected Agent</Label>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div className="space-y-1.5">
+                        <label htmlFor="agent-profile" className="text-xs font-medium">
+                          Protected agent
+                        </label>
                         <Input
+                          id="agent-profile"
                           value={agentProfile}
                           onChange={(e) => setAgentProfile(e.target.value)}
-                          className="text-xs h-8"
+                          className="h-9 text-xs"
                         />
                       </div>
-                      <div className="space-y-1">
-                        <Label className="text-xs">Proposed Tool</Label>
+                      <div className="space-y-1.5">
+                        <label htmlFor="proposed-tool" className="text-xs font-medium">
+                          Proposed tool
+                        </label>
                         <Input
+                          id="proposed-tool"
                           value={proposedTool}
                           onChange={(e) => setProposedTool(e.target.value)}
-                          className="text-xs h-8 font-mono"
+                          className="h-9 font-mono text-xs"
                         />
                       </div>
                     </div>
 
-                    <div className="space-y-1">
-                      <Label className="text-xs">Incoming Prompt / Untrusted Context</Label>
-                      <Textarea
+                    <div className="space-y-1.5">
+                      <label htmlFor="incoming-prompt" className="text-xs font-medium">
+                        Incoming prompt / untrusted context
+                      </label>
+                      <textarea
+                        id="incoming-prompt"
                         rows={4}
                         value={prompt}
                         onChange={(e) => setPrompt(e.target.value)}
-                        className="text-xs font-mono"
+                        className="flex w-full rounded-md border border-zinc-200 bg-white px-3 py-2 font-mono text-xs leading-relaxed outline-none transition focus-visible:ring-2 focus-visible:ring-zinc-400"
                         required
                       />
                     </div>
 
-                    <div className="space-y-1">
-                      <Label className="text-xs">Tool Arguments (JSON)</Label>
-                      <Input
+                    <div className="space-y-1.5">
+                      <label htmlFor="tool-arguments" className="text-xs font-medium">
+                        Tool arguments <span className="font-mono text-zinc-500">JSON</span>
+                      </label>
+                      <textarea
+                        id="tool-arguments"
+                        rows={2}
                         value={toolArgs}
                         onChange={(e) => setToolArgs(e.target.value)}
-                        className="text-xs h-8 font-mono"
+                        className="flex w-full rounded-md border border-zinc-200 bg-white px-3 py-2 font-mono text-xs leading-relaxed outline-none transition focus-visible:ring-2 focus-visible:ring-zinc-400"
+                        spellCheck={false}
                       />
                     </div>
 
                     {error && (
-                      <div className="p-2.5 rounded-md bg-red-50 border border-red-200 text-red-700 text-xs">
+                      <div
+                        role="alert"
+                        className="rounded-md border border-red-200 bg-red-50 p-2.5 text-xs text-red-800"
+                      >
                         {error}
                       </div>
                     )}
 
                     <Button type="submit" disabled={running} className="w-full text-xs">
-                      <Play className="w-3.5 h-3.5 mr-1.5" />
-                      {running ? "Evaluating Policy & Intent..." : "Inspect Through AegisGate"}
+                      <Play className="mr-1.5 size-3.5" aria-hidden="true" />
+                      {running ? "Evaluating request…" : "Run inspection"}
                     </Button>
                   </form>
                 </CardContent>
               </Card>
 
-              <Card className="lg:col-span-7 shadow-none">
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm">Live Execution Topology (React Flow)</CardTitle>
+              <Card className={`${cardClass} xl:col-span-7`}>
+                <CardHeader className="border-b border-zinc-100 p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <CardTitle className="text-sm">Execution trace</CardTitle>
                     {result && (
                       <Badge
                         variant={
                           result.decision === "BLOCKED"
                             ? "destructive"
                             : result.decision === "REDACTED"
-                            ? "secondary"
-                            : "default"
+                              ? "secondary"
+                              : "default"
                         }
-                        className="font-mono text-[11px]"
+                        className="font-mono text-[10px] tabular-nums"
                       >
-                        {result.decision} • RISK {result.riskScore}/100
+                        {result.decision} · RISK {result.riskScore}/100
                       </Badge>
                     )}
                   </div>
                   <CardDescription className="text-xs">
-                    Drag or zoom nodes to inspect how payloads flow from ingress to downstream tool sinks.
+                    Request flow through deterministic and semantic checks to the tool sink.
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-4 p-4">
                   <FirewallGraph
                     agentProfile={agentProfile}
                     proposedTool={proposedTool}
@@ -543,46 +563,46 @@ export default function AegisGateConsole() {
                   />
 
                   {result ? (
-                    <div className="rounded-lg border border-zinc-200 bg-white p-4 space-y-3">
+                    <div className="space-y-3 rounded-md border border-zinc-200 p-3">
                       <div className="flex items-start gap-3">
                         {result.decision === "BLOCKED" ? (
-                          <ShieldAlert className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                          <ShieldAlert className="mt-0.5 size-4 shrink-0 text-red-700" aria-hidden="true" />
                         ) : result.decision === "REDACTED" ? (
-                          <EyeOff className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                          <EyeOff className="mt-0.5 size-4 shrink-0 text-amber-700" aria-hidden="true" />
                         ) : (
-                          <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                          <ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
                         )}
-                        <div className="space-y-1">
-                          <div className="text-xs font-semibold text-zinc-900">
-                            {result.owaspCategory}
-                          </div>
-                          <p className="text-xs text-zinc-600 leading-relaxed">{result.reason}</p>
+                        <div className="min-w-0 space-y-1">
+                          <div className="text-xs font-semibold">{result.owaspCategory}</div>
+                          <p className="text-xs leading-relaxed text-zinc-600">{result.reason}</p>
                         </div>
                       </div>
-
-                      <div className="rounded-md bg-zinc-900 text-zinc-100 p-3 text-xs font-mono">
+                      <div className="rounded-md border border-zinc-200 bg-zinc-50 p-2.5 font-mono text-xs text-zinc-800">
                         {result.downstreamExecution}
                       </div>
-
                       <div className="space-y-1">
-                        <div className="text-[10px] font-mono uppercase text-zinc-400">
-                          Sanitized Payload Forwarded
+                        <div className="text-[10px] font-medium uppercase tracking-wide text-zinc-500">
+                          Sanitized payload
                         </div>
-                        <div className="text-xs font-mono bg-zinc-50 border border-zinc-200 rounded p-2.5 text-zinc-800 break-words">
+                        <div className="break-words rounded-md border border-zinc-200 bg-white p-2.5 font-mono text-xs text-zinc-800">
                           {result.sanitizedPrompt}
                         </div>
                       </div>
-
-                      <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500">
-                        <span>SHA-256 Audit Proof</span>
-                        <span className="truncate max-w-[260px] text-zinc-800">
+                      <div className="space-y-1">
+                        <div className="text-[10px] font-medium uppercase tracking-wide text-zinc-500">
+                          SHA-256 audit proof
+                        </div>
+                        <div className="break-all rounded-md border border-zinc-200 bg-zinc-50 p-2.5 font-mono text-[10px] leading-relaxed tabular-nums text-zinc-700">
                           {result.telemetry.auditSha256}
-                        </span>
+                        </div>
                       </div>
                     </div>
                   ) : (
-                    <div className="rounded-lg border border-dashed border-zinc-200 p-6 text-center text-xs text-zinc-500">
-                      Run an inspection on the left to generate a live cryptographic decision trace.
+                    <div className="rounded-md border border-dashed border-zinc-300 px-4 py-8 text-center">
+                      <div className="text-xs font-medium text-zinc-700">No inspection run</div>
+                      <p className="mt-1 text-xs text-zinc-500">
+                        Submit a request to see its decision, sanitization, and audit proof.
+                      </p>
                     </div>
                   )}
                 </CardContent>
@@ -590,58 +610,62 @@ export default function AegisGateConsole() {
             </div>
           </TabsContent>
 
-          {/* TAB 2: AUDIT LEDGER */}
-          <TabsContent value="ledger">
-            <Card className="shadow-none">
-              <CardHeader>
-                <CardTitle className="text-sm">Immutable Execution Ledger</CardTitle>
+          <TabsContent value="ledger" className="mt-4">
+            <Card className={cardClass}>
+              <CardHeader className="border-b border-zinc-100 p-4">
+                <CardTitle className="text-sm">Execution ledger</CardTitle>
                 <CardDescription className="text-xs">
-                  Every request routed through /api/v1/guard is hashed and persisted in Neon Postgres.
+                  Decision records, evaluated payloads, and cryptographic audit identifiers.
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="overflow-x-auto p-0">
                 <Table>
                   <TableHeader>
-                    <TableRow>
-                      <TableHead className="text-xs">Decision</TableHead>
-                      <TableHead className="text-xs">OWASP Category</TableHead>
-                      <TableHead className="text-xs">Agent &amp; Sanitized Payload</TableHead>
-                      <TableHead className="text-xs">Latency</TableHead>
-                      <TableHead className="text-xs">SHA-256</TableHead>
+                    <TableRow className="bg-zinc-50/70">
+                      <TableHead className="px-4 text-[11px]">Decision</TableHead>
+                      <TableHead className="text-[11px]">OWASP category</TableHead>
+                      <TableHead className="min-w-56 text-[11px]">Agent / payload</TableHead>
+                      <TableHead className="text-[11px]">Latency</TableHead>
+                      <TableHead className="min-w-40 text-[11px]">SHA-256</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {logs.map((log) => (
                       <TableRow key={log.id}>
-                        <TableCell>
+                        <TableCell className="px-4">
                           <Badge
                             variant={
                               log.verdict === "BLOCKED"
                                 ? "destructive"
                                 : log.verdict === "REDACTED"
-                                ? "secondary"
-                                : "default"
+                                  ? "secondary"
+                                  : "default"
                             }
-                            className="font-mono text-[10px]"
+                            className="font-mono text-[10px] tabular-nums"
                           >
-                            {log.verdict} ({log.risk_score})
+                            {log.verdict} · {log.risk_score}
                           </Badge>
                         </TableCell>
                         <TableCell className="font-mono text-xs">{log.owasp_category}</TableCell>
                         <TableCell className="max-w-md">
                           <div className="text-xs font-medium">{log.agent_profile}</div>
-                          <div className="text-xs text-zinc-500 truncate">{log.sanitized_payload}</div>
+                          <div className="truncate text-xs text-zinc-500">{log.sanitized_payload}</div>
                         </TableCell>
-                        <TableCell className="font-mono text-xs">{log.total_ms}ms</TableCell>
-                        <TableCell className="font-mono text-xs text-zinc-500">
-                          {log.audit_sha256.slice(0, 14)}...
+                        <TableCell className="whitespace-nowrap font-mono text-xs tabular-nums">
+                          {log.total_ms}ms
+                        </TableCell>
+                        <TableCell
+                          title={log.audit_sha256}
+                          className="font-mono text-xs tabular-nums text-zinc-600"
+                        >
+                          {log.audit_sha256.slice(0, 14)}…
                         </TableCell>
                       </TableRow>
                     ))}
                     {logs.length === 0 && (
                       <TableRow>
-                        <TableCell colSpan={5} className="text-center text-xs text-zinc-500 py-8">
-                          No audit logs recorded yet.
+                        <TableCell colSpan={5} className="py-10 text-center text-xs text-zinc-500">
+                          No audit records yet.
                         </TableCell>
                       </TableRow>
                     )}
@@ -651,137 +675,118 @@ export default function AegisGateConsole() {
             </Card>
           </TabsContent>
 
-          {/* TAB 3: POLICIES, SELF-SERVE API KEYS & COMMERCIAL PRICING */}
-          <TabsContent value="policies" className="space-y-5">
-            <div className="grid lg:grid-cols-2 gap-5">
-              <Card className="shadow-none">
-                <CardHeader>
-                  <CardTitle className="text-sm">Zero-Trust Policy Controls</CardTitle>
+          <TabsContent value="policies" className="mt-4">
+            <div className="grid gap-4 xl:grid-cols-2">
+              <Card className={cardClass}>
+                <CardHeader className="border-b border-zinc-100 p-4">
+                  <CardTitle className="flex items-center gap-2 text-sm">
+                    <ShieldCheck className="size-4 text-zinc-500" aria-hidden="true" />
+                    Enforcement policies
+                  </CardTitle>
                   <CardDescription className="text-xs">
-                    Toggle enforcement rules dynamically in Neon Postgres.
+                    Enable or disable runtime checks for guarded requests.
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                  {policies.map((pol) => (
-                    <div
-                      key={pol.id}
-                      className="flex items-center justify-between p-3 rounded-lg border border-zinc-200 bg-white"
-                    >
-                      <div className="space-y-0.5">
-                        <div className="text-xs font-medium">{pol.title}</div>
-                        <div className="text-[11px] font-mono text-zinc-500">{pol.owasp_code}</div>
+                <CardContent className="space-y-2 p-4">
+                  {policies.length ? (
+                    policies.map((pol) => (
+                      <div
+                        key={pol.id}
+                        className="flex items-center justify-between gap-4 rounded-md border border-zinc-200 px-3 py-2.5"
+                      >
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="truncate text-xs font-medium">{pol.title}</div>
+                          <div className="font-mono text-[10px] text-zinc-500">{pol.owasp_code}</div>
+                        </div>
+                        <Switch
+                          aria-label={`Enable ${pol.title}`}
+                          checked={pol.enabled}
+                          onCheckedChange={(checked) => togglePolicy(pol.policy_key, checked)}
+                        />
                       </div>
-                      <Switch
-                        checked={pol.enabled}
-                        onCheckedChange={(checked) => togglePolicy(pol.policy_key, checked)}
-                      />
+                    ))
+                  ) : (
+                    <div className="rounded-md border border-dashed border-zinc-300 px-4 py-8 text-center text-xs text-zinc-500">
+                      No policies available.
                     </div>
-                  ))}
+                  )}
                 </CardContent>
               </Card>
 
-              <Card className="shadow-none">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm">Self-Serve B2B API Key Provisioning</CardTitle>
-                    <Badge variant="outline" className="font-mono text-[11px]">
-                      $0.40 / 1k calls
-                    </Badge>
-                  </div>
+              <Card className={cardClass}>
+                <CardHeader className="border-b border-zinc-100 p-4">
+                  <CardTitle className="flex items-center gap-2 text-sm">
+                    <KeyRound className="size-4 text-zinc-500" aria-hidden="true" />
+                    API keys
+                  </CardTitle>
                   <CardDescription className="text-xs">
-                    Mint live Bearer keys for production agents and integrate via REST or MCP proxy.
+                    Provision credentials for services that call the guard endpoint.
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-4 p-4">
                   <form onSubmit={handleCreateKey} className="flex gap-2">
                     <Input
                       value={newOrgName}
                       onChange={(e) => setNewOrgName(e.target.value)}
-                      placeholder="Organization name (e.g. Razorpay AI Ops)"
-                      className="text-xs h-8"
+                      placeholder="Organization name"
+                      aria-label="Organization name"
+                      className="h-9 text-xs"
                       required
                     />
-                    <Button type="submit" size="sm" disabled={mintingKey} className="h-8 text-xs">
-                      <Plus className="w-3.5 h-3.5 mr-1" />
-                      Mint Key
+                    <Button type="submit" size="sm" disabled={mintingKey} className="h-9 shrink-0 text-xs">
+                      <Plus className="mr-1 size-3.5" aria-hidden="true" />
+                      Mint key
                     </Button>
                   </form>
 
-                  <div className="space-y-2 max-h-36 overflow-y-auto">
-                    {allKeys.map((k) => (
-                      <div
-                        key={k.id}
-                        className="rounded-lg border border-zinc-200 bg-zinc-50 p-2.5 flex items-center justify-between text-xs"
-                      >
-                        <div>
-                          <div className="font-medium text-zinc-900">{k.org_name}</div>
-                          <div className="font-mono text-[11px] text-zinc-500">{k.api_key}</div>
+                  <div className="max-h-48 space-y-2 overflow-y-auto">
+                    {allKeys.length ? (
+                      allKeys.map((k) => (
+                        <div
+                          key={k.id}
+                          className="flex items-center justify-between gap-3 rounded-md border border-zinc-200 px-3 py-2.5"
+                        >
+                          <div className="min-w-0">
+                            <div className="truncate text-xs font-medium">{k.org_name}</div>
+                            <div className="truncate font-mono text-[10px] text-zinc-500">{k.api_key}</div>
+                          </div>
+                          <div className="shrink-0 text-right">
+                            <div className="font-mono text-xs tabular-nums">
+                              {k.calls_used} / {k.calls_limit}
+                            </div>
+                            <div className="text-[10px] text-zinc-500">calls</div>
+                          </div>
                         </div>
-                        <div className="font-mono text-[11px] text-zinc-700">
-                          {k.calls_used} / {k.calls_limit} calls
-                        </div>
+                      ))
+                    ) : (
+                      <div className="rounded-md border border-dashed border-zinc-300 px-3 py-5 text-center text-xs text-zinc-500">
+                        No API keys provisioned.
                       </div>
-                    ))}
+                    )}
                   </div>
 
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <Label className="text-xs">Live cURL Integration</Label>
-                      <Button variant="ghost" size="sm" onClick={copyCurl} className="h-7 text-xs">
+                  <div className="space-y-2 border-t border-zinc-200 pt-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-xs font-medium">cURL integration</div>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={copyCurl}
+                        className="h-7 bg-white text-xs"
+                      >
                         {copiedCurl ? (
-                          <Check className="w-3.5 h-3.5 mr-1" />
+                          <Check className="mr-1 size-3.5" aria-hidden="true" />
                         ) : (
-                          <Copy className="w-3.5 h-3.5 mr-1" />
+                          <Copy className="mr-1 size-3.5" aria-hidden="true" />
                         )}
-                        {copiedCurl ? "Copied" : "Copy cURL"}
+                        {copiedCurl ? "Copied" : "Copy"}
                       </Button>
                     </div>
-                    <pre className="p-3 rounded-lg border border-zinc-200 bg-zinc-950 text-zinc-100 text-[11px] font-mono overflow-x-auto">
+                    <pre className="overflow-x-auto rounded-md border border-zinc-200 bg-zinc-50 p-3 font-mono text-[10px] leading-relaxed text-zinc-800">
                       {getCurlSnippet()}
                     </pre>
                   </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Commercial SaaS Pricing Architecture */}
-            <div className="grid md:grid-cols-3 gap-4">
-              <Card className="shadow-none">
-                <CardHeader>
-                  <CardDescription className="text-xs font-mono uppercase">Sandbox</CardDescription>
-                  <CardTitle className="text-2xl font-mono">$0 / mo</CardTitle>
-                </CardHeader>
-                <CardContent className="text-xs text-zinc-600 space-y-1.5">
-                  <p>• 10,000 guarded tool calls / month</p>
-                  <p>• OWASP ASI01–ASI05 default ruleset</p>
-                  <p>• 7-day SHA-256 audit retention</p>
-                </CardContent>
-              </Card>
-              <Card className="shadow-none border-zinc-900">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardDescription className="text-xs font-mono uppercase text-zinc-900 font-semibold">
-                      Growth Pro
-                    </CardDescription>
-                    <Badge className="text-[10px]">MOST POPULAR</Badge>
-                  </div>
-                  <CardTitle className="text-2xl font-mono">$49 / mo</CardTitle>
-                </CardHeader>
-                <CardContent className="text-xs text-zinc-600 space-y-1.5">
-                  <p>• 250,000 calls included + $0.40 / 1k overage</p>
-                  <p>• Custom spend caps &amp; PII redaction rules</p>
-                  <p>• Multi-model failover SLA (99.95%)</p>
-                </CardContent>
-              </Card>
-              <Card className="shadow-none">
-                <CardHeader>
-                  <CardDescription className="text-xs font-mono uppercase">Enterprise</CardDescription>
-                  <CardTitle className="text-2xl font-mono">$499 / mo</CardTitle>
-                </CardHeader>
-                <CardContent className="text-xs text-zinc-600 space-y-1.5">
-                  <p>• Unlimited agents &amp; dedicated VPC proxy</p>
-                  <p>• Immutable 5-year SOC2 / EU AI Act ledger</p>
-                  <p>• Custom RBAC &amp; MCP server signing</p>
                 </CardContent>
               </Card>
             </div>
