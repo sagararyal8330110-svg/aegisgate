@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import {
   ReactFlow,
   Background,
   Controls,
   MarkerType,
+  useNodesState,
   type Node,
   type Edge,
 } from "@xyflow/react";
@@ -19,6 +20,13 @@ interface FirewallGraphProps {
   running: boolean;
 }
 
+const INITIAL_POSITIONS: Record<string, { x: number; y: number }> = {
+  ingress: { x: 20, y: 95 },
+  stage1: { x: 265, y: 25 },
+  stage2: { x: 265, y: 165 },
+  egress: { x: 515, y: 95 },
+};
+
 export function FirewallGraph({
   agentProfile,
   proposedTool,
@@ -27,10 +35,13 @@ export function FirewallGraph({
   stage2Ms,
   running,
 }: FirewallGraphProps) {
-  const nodes: Node[] = useMemo(() => {
+  const buildNodes = (existingNodes?: Node[]): Node[] => {
     const isBlocked = decision === "BLOCKED";
     const isRedacted = decision === "REDACTED";
     const isAllowed = decision === "ALLOWED";
+
+    const getPos = (id: string) =>
+      existingNodes?.find((n) => n.id === id)?.position ?? INITIAL_POSITIONS[id];
 
     const baseCard = {
       borderRadius: "10px",
@@ -40,13 +51,15 @@ export function FirewallGraph({
       background: "#ffffff",
       color: "#09090b",
       border: "1px solid #e4e4e7",
+      boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
       width: 195,
+      cursor: "grab",
     };
 
     return [
       {
         id: "ingress",
-        position: { x: 20, y: 95 },
+        position: getPos("ingress"),
         data: {
           label: (
             <div>
@@ -59,7 +72,7 @@ export function FirewallGraph({
       },
       {
         id: "stage1",
-        position: { x: 265, y: 25 },
+        position: getPos("stage1"),
         data: {
           label: (
             <div>
@@ -80,7 +93,7 @@ export function FirewallGraph({
       },
       {
         id: "stage2",
-        position: { x: 265, y: 165 },
+        position: getPos("stage2"),
         data: {
           label: (
             <div>
@@ -101,7 +114,7 @@ export function FirewallGraph({
       },
       {
         id: "egress",
-        position: { x: 515, y: 95 },
+        position: getPos("egress"),
         data: {
           label: (
             <div>
@@ -132,6 +145,13 @@ export function FirewallGraph({
         },
       },
     ];
+  };
+
+  const [nodes, setNodes, onNodesChange] = useNodesState(buildNodes());
+
+  useEffect(() => {
+    setNodes((prev) => buildNodes(prev));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [agentProfile, proposedTool, decision, stage1Ms, stage2Ms, running]);
 
   const edges: Edge[] = useMemo(() => {
@@ -187,7 +207,8 @@ export function FirewallGraph({
       <ReactFlow
         nodes={nodes}
         edges={edges}
-        forceColorMode="light"
+        onNodesChange={onNodesChange}
+        nodesDraggable={true}
         fitView
         proOptions={{ hideAttribution: true }}
       >
