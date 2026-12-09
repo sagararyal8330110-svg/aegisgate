@@ -6,6 +6,7 @@ import {
   Background,
   Controls,
   MarkerType,
+  Position,
   useNodesState,
   type Node,
   type Edge,
@@ -21,10 +22,10 @@ interface FirewallGraphProps {
 }
 
 const INITIAL_POSITIONS: Record<string, { x: number; y: number }> = {
-  ingress: { x: 20, y: 95 },
-  stage1: { x: 265, y: 25 },
-  stage2: { x: 265, y: 165 },
-  egress: { x: 515, y: 95 },
+  ingress: { x: 10, y: 95 },
+  stage1: { x: 275, y: 20 },
+  stage2: { x: 275, y: 170 },
+  egress: { x: 540, y: 95 },
 };
 
 export function FirewallGraph({
@@ -43,15 +44,15 @@ export function FirewallGraph({
     const getPos = (id: string) =>
       existingNodes?.find((n) => n.id === id)?.position ?? INITIAL_POSITIONS[id];
 
-    const baseCard = {
+    const baseCard: React.CSSProperties = {
       borderRadius: "10px",
       padding: "10px 14px",
       fontSize: "12px",
       fontFamily: "var(--font-mono), monospace",
       background: "#ffffff",
       color: "#09090b",
-      border: "1px solid #e4e4e7",
-      boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
+      border: "1px solid #d4d4d8",
+      boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
       width: 195,
       cursor: "grab",
     };
@@ -60,6 +61,8 @@ export function FirewallGraph({
       {
         id: "ingress",
         position: getPos("ingress"),
+        sourcePosition: Position.Right,
+        targetPosition: Position.Left,
         data: {
           label: (
             <div>
@@ -73,6 +76,8 @@ export function FirewallGraph({
       {
         id: "stage1",
         position: getPos("stage1"),
+        sourcePosition: Position.Right,
+        targetPosition: Position.Left,
         data: {
           label: (
             <div>
@@ -88,12 +93,14 @@ export function FirewallGraph({
         },
         style: {
           ...baseCard,
-          borderColor: isRedacted ? "#d97706" : decision ? "#18181b" : "#e4e4e7",
+          borderColor: isRedacted ? "#d97706" : decision ? "#18181b" : "#d4d4d8",
         },
       },
       {
         id: "stage2",
         position: getPos("stage2"),
+        sourcePosition: Position.Right,
+        targetPosition: Position.Left,
         data: {
           label: (
             <div>
@@ -109,12 +116,14 @@ export function FirewallGraph({
         },
         style: {
           ...baseCard,
-          borderColor: isBlocked ? "#dc2626" : decision ? "#18181b" : "#e4e4e7",
+          borderColor: isBlocked ? "#dc2626" : decision ? "#18181b" : "#d4d4d8",
         },
       },
       {
         id: "egress",
         position: getPos("egress"),
+        sourcePosition: Position.Right,
+        targetPosition: Position.Left,
         data: {
           label: (
             <div>
@@ -141,7 +150,7 @@ export function FirewallGraph({
         style: {
           ...baseCard,
           background: isBlocked ? "#fef2f2" : isAllowed || isRedacted ? "#f0fdf4" : "#ffffff",
-          borderColor: isBlocked ? "#dc2626" : isAllowed || isRedacted ? "#16a34a" : "#e4e4e7",
+          borderColor: isBlocked ? "#dc2626" : isAllowed || isRedacted ? "#16a34a" : "#d4d4d8",
         },
       },
     ];
@@ -156,33 +165,36 @@ export function FirewallGraph({
 
   const edges: Edge[] = useMemo(() => {
     const isBlocked = decision === "BLOCKED";
-    const activeColor = isBlocked ? "#dc2626" : decision ? "#16a34a" : "#a1a1aa";
+    const activeColor = isBlocked ? "#dc2626" : decision ? "#16a34a" : "#71717a";
 
     return [
       {
         id: "e-in-1",
         source: "ingress",
         target: "stage1",
+        type: "smoothstep",
         animated: running || Boolean(decision),
-        style: { stroke: "#18181b", strokeWidth: 1.5 },
-        markerEnd: { type: MarkerType.ArrowClosed, color: "#18181b" },
+        style: { stroke: "#3f3f46", strokeWidth: 1.75 },
+        markerEnd: { type: MarkerType.ArrowClosed, color: "#3f3f46" },
       },
       {
         id: "e-in-2",
         source: "ingress",
         target: "stage2",
+        type: "smoothstep",
         animated: running || Boolean(decision),
-        style: { stroke: "#18181b", strokeWidth: 1.5 },
-        markerEnd: { type: MarkerType.ArrowClosed, color: "#18181b" },
+        style: { stroke: "#3f3f46", strokeWidth: 1.75 },
+        markerEnd: { type: MarkerType.ArrowClosed, color: "#3f3f46" },
       },
       {
         id: "e-1-out",
         source: "stage1",
         target: "egress",
+        type: "smoothstep",
         animated: Boolean(decision) && !isBlocked,
         style: {
           stroke: activeColor,
-          strokeWidth: 1.5,
+          strokeWidth: 1.75,
           strokeDasharray: isBlocked ? "5,5" : undefined,
         },
         markerEnd: { type: MarkerType.ArrowClosed, color: activeColor },
@@ -191,10 +203,11 @@ export function FirewallGraph({
         id: "e-2-out",
         source: "stage2",
         target: "egress",
+        type: "smoothstep",
         animated: Boolean(decision) && !isBlocked,
         style: {
           stroke: activeColor,
-          strokeWidth: 1.5,
+          strokeWidth: 1.75,
           strokeDasharray: isBlocked ? "5,5" : undefined,
         },
         markerEnd: { type: MarkerType.ArrowClosed, color: activeColor },
@@ -203,12 +216,13 @@ export function FirewallGraph({
   }, [decision, running]);
 
   return (
-    <div className="h-[270px] w-full rounded-lg border border-zinc-200 bg-zinc-50 overflow-hidden">
+    <div className="h-[270px] w-full rounded-lg border border-zinc-200 bg-[#fafafa] overflow-hidden">
       <ReactFlow
         nodes={nodes}
         edges={edges}
         onNodesChange={onNodesChange}
         nodesDraggable={true}
+        style={{ backgroundColor: "#fafafa" }}
         fitView
         proOptions={{ hideAttribution: true }}
       >
